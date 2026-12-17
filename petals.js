@@ -2,64 +2,48 @@
   const frame = document.querySelector('figure');
   const button = frame.querySelector('button');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  if (!window.THREE) return;
-  const canvas = document.createElement('canvas');
-  const gl = canvas.getContext('webgl2', {alpha:true, antialias:true});
-  if (!gl) return;
-  const renderer = new THREE.WebGLRenderer({canvas, context:gl, alpha:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
+  const canvas=document.createElement('canvas');
+  const ctx=canvas.getContext('2d');
+  if(!ctx)return;
   canvas.setAttribute('aria-hidden','true');
   canvas.id='petals';
   document.body.append(canvas);
-  const scene = new THREE.Scene();
-  const camera = new THREE.OrthographicCamera(-1,1,1,-1,.1,20);
-  camera.position.z = 6;
-  // One shared mesh per flower, with cupped petals around a raised pollen disc.
-  const vertices=[],colors=[],indices=[];
-  function surface(rows,cols,point){
-    const start=vertices.length/3;
-    for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){
-      const [x,y,z,shade]=point(i/rows,j/cols);
-      vertices.push(x,y,z);
-      colors.push(...new THREE.Color(shade).toArray());
-      if(i&&j){
-        const a=start+i*(cols+1)+j;
-        indices.push(a-cols-2,a-1,a,a-cols-2,a,a-cols-1);
-      }
-    }
+
+  // Draw one flat, face-on daisy once. Individual flowers only translate in 2D.
+  const flower=document.createElement('canvas');
+  flower.width=flower.height=128;
+  const ink=flower.getContext('2d');
+  ink.translate(64,64);
+  const angles=[-97,-74,-62,-49,-27,-9,6,23,44,66,87,105,123,163,181,198,212,226,248];
+  for(const [i,angle] of angles.entries()){
+    ink.save();
+    ink.rotate(angle*Math.PI/180);
+    ink.scale(.97+.04*Math.sin(7*i),.96+.08*Math.sin(i*3));
+    ink.beginPath();
+    ink.moveTo(15,-2);
+    ink.bezierCurveTo(24,-5,54,-11,60,-4);
+    ink.quadraticCurveTo(64,0,60,4);
+    ink.bezierCurveTo(55,10,26,6,15,2);
+    ink.closePath();
+    ink.fillStyle=i%3?'#fffefd':'#f5faff';
+    ink.fill();
+    ink.lineWidth=1.35;
+    ink.strokeStyle='#ccd9df';
+    ink.stroke();
+    ink.restore();
   }
-  const tau=Math.PI*2;
-  for(let k=0;k<14;k++){
-    const angle=tau*k/14,c=Math.cos(angle),s=Math.sin(angle);
-    surface(10,4,(u,v)=>{
-      const r=.13+(.84+.035*Math.sin(k*7))*u;
-      const q=2*v-1;
-      const w=.185*q*Math.pow(Math.sin(Math.PI*u),.46)*(.72+.48*u);
-      const z=.085*q*q+.11*u*u+.045*Math.sin(k*3)*u;
-      return [r*c-w*s,r*s+w*c,z,u<.27?0xf4dfad:(v===0||v===1?0xe2d8bd:0xfffefa)];
-    });
+  function dot(x,y,r,color){
+    ink.beginPath();ink.arc(x,y,r,0,Math.PI*2);ink.fillStyle=color;ink.fill();
   }
-  surface(5,24,(u,v)=>{
-    const r=.305*u;
-    return [r*Math.cos(tau*v),r*Math.sin(tau*v),.239-.14*u*u,
-      u>.8?0xd08c19:Math.cos(v*tau*9+u*12)>.1?0xffdc52:0xf5b626];
-  });
-  const geometry=new THREE.BufferGeometry();
-  geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
-  geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
-  geometry.setIndex(indices);
-  geometry.computeVertexNormals();
-  scene.add(new THREE.AmbientLight(0xfff8ed,2.45));
-  const sun=new THREE.DirectionalLight(0xffffff,1.03);
-  sun.position.set(-2,3,5);
-  scene.add(sun);
-  const material=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide,transparent:true});
-  const flowers=Array.from({length:23},(_,i)=>{
-    const mesh=new THREE.Mesh(geometry,material.clone());
-    scene.add(mesh);
-    return {mesh,phase:i*2.4,speed:.032+.013*((i*7)%13)/13,size:16+(i*7)%15};
-  });
-  let ratio,count,enabled=!motion.matches,raf=0,last=0,t=0;
+  dot(0,0,20.6,'#f5a616');
+  for(let i=0;i<130;i++){
+    const r=1.72*Math.sqrt(i),a=i*2.4;
+    dot(r*Math.cos(a),r*Math.sin(a),1.25,['#ffcd30','#e99512','#ffbe23'][i%3]);
+  }
+  const flowers=Array.from({length:23},(_,i)=>({
+    phase:i*2.4,speed:.032+.013*((i*7)%13)/13,size:13+(i*5)%8
+  }));
+  let count,enabled=!motion.matches,raf=0,last=0,t=0;
   // Fade over the invitation text and controls, keeping flowers visible at the edges.
   const protectedAreas=document.querySelectorAll('h1,small,time,p,h2,.family,table,address,button,nav,summary,footer,.save,.pair section>div');
   let bounds=[],dirty=true;
@@ -77,27 +61,29 @@
   new ResizeObserver(()=>{dirty=true}).observe(document.querySelector('main'));
   function draw(){
     if(dirty)refreshBounds();
-    flowers.forEach(({mesh,phase,speed,size},i)=>{
-      mesh.visible=i<count;
-      if(!mesh.visible)return;
-      const y=1.1-2.2*((t*speed+i/count)%1);
-      const x=2*((i*.618+.09)%1)-1+.105*Math.sin(t*.8+phase);
-      const px=(1+x)*innerWidth/2,py=(1-y)*innerHeight/2;
+    ctx.clearRect(0,0,innerWidth,innerHeight);
+    flowers.forEach(({phase,speed,size},i)=>{
+      if(i>=count)return;
+      const px=innerWidth*((i*.618+.09)%1)+Math.min(28,innerWidth*.0525)*Math.sin(t*.8+phase);
+      const py=(innerHeight+size*2)*((t*speed+i/count)%1)-size;
       let distance=45;
       for(const r of bounds)distance=Math.min(distance,Math.max(r.left-px,px-r.right,r.top-py,py-r.bottom));
-      mesh.material.opacity=.17+.79*Math.max(0,Math.min(1,(distance-size*.28)/23));
-      mesh.scale.setScalar(size/innerHeight);
-      mesh.position.set(x*ratio,y,Math.sin(phase));
-      mesh.rotation.set(.52*Math.sin(t*1.1+phase),.48*Math.cos(t*.88+phase),phase+t*.41);
+      ctx.globalAlpha=.17+.79*Math.max(0,Math.min(1,(distance-size*.28)/23));
+      ctx.save();
+      ctx.translate(px,py);
+      ctx.rotate(phase);
+      ctx.drawImage(flower,-size/2,-size/2,size,size);
+      ctx.restore();
     });
-    renderer.render(scene,camera);
   }
   function resize(){
     dirty=true;
     count=Math.min(23,Math.max(11,Math.round(innerWidth/39)));
-    ratio=innerWidth/innerHeight;
-    camera.left=-ratio; camera.right=ratio; camera.updateProjectionMatrix();
-    renderer.setSize(innerWidth,innerHeight,false);
+    const dpr=Math.min(devicePixelRatio,2);
+    canvas.width=Math.round(innerWidth*dpr);
+    canvas.height=Math.round(innerHeight*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.imageSmoothingQuality='high';
     if(enabled) draw();
   }
   window.addEventListener('resize',resize);
