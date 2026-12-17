@@ -27,10 +27,11 @@ section{padding:64px 6%}
 svg{width:52px;color:#85896c}
 h2{font-weight:400;font-size:22px;letter-spacing:.08em;margin:12px 0 24px}
 #letter p{line-height:2.3;margin:20px 0}
-#letter .family{margin:34px auto 0;font-size:clamp(14px,4vw,16px);line-height:2.4}
-.family::before{content:"";display:block;width:38px;margin:0 auto 24px;border-top:1px solid #b8af97}
+#letter .family{display:grid;grid-template-columns:repeat(5,max-content);width:fit-content;align-items:baseline;margin:34px auto 0;font-size:clamp(14px,4vw,16px);line-height:2.4}
+.family::before{grid-column:1/-1;content:"";display:block;width:38px;margin:0 auto 24px;border-top:1px solid #b8af97}
 .family strong{font-weight:500;font-size:1.16em;margin-left:.36em;letter-spacing:.06em}
-.family span{font-size:.88em;color:#746e61}
+.family .dot{padding:0 .4em}
+.family .relation{text-align:left;font-size:.88em;color:#746e61}
 @media(max-width:370px){#letter p{font-size:clamp(13px,4vw,15px)}}
 table{width:94%;max-width:355px;margin:26px auto;border-collapse:collapse;table-layout:fixed;font:16px Georgia,serif;border-block:1px solid #ddd6c6}
 td,th{height:42px;font-weight:400}
@@ -50,8 +51,8 @@ footer div{font:italic 23px Georgia,serif;margin-bottom:10px}
 <script defer src="leaflet.js"></script>
 <script defer src="location.js"></script>
 <script defer src="three.min.js"></script>
-<script defer src="petals.js?v=313b"></script>
-<script defer src="ribbon.js"></script><link rel="stylesheet" href="ribbon.css">
+<script defer src="petals.js?v=daisy1"></script>
+<script defer src="ribbon.js"></script><link rel="stylesheet" href="ribbon.css?v=daisy1">
 </head>
 <body>
 <main>
@@ -67,8 +68,8 @@ footer div{font:italic 23px Georgia,serif;margin-bottom:10px}
 <p>이제는 데이트 약속 대신<br>저녁 메뉴를 고민하는 사이가 되기로 했습니다.</p>
 <p>친구 같고,<br>연인 같고,<br>가족 같은 저희가<br>평생을 함께하려 합니다.</p>
 <p>소중한 날 함께해 주세요!</p>
-<div class="family">성민기 · 김수정<span>의 아들</span> <strong>성명준</strong><br>
-이윤섭 · 신경희<span>의 딸</span> <strong>이경주</strong></div>
+<div class="family"><span>성민기</span><span class="dot">·</span><span>김수정</span><span class="relation">의 아들</span><strong>성명준</strong>
+<span>이윤섭</span><span class="dot">·</span><span>신경희</span><span class="relation">의 딸</span><strong>이경주</strong></div>
 </section>
 <section>
 <small>WEDDING DAY</small>

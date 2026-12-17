@@ -1,13 +1,13 @@
 html:has(#invitation-cover){overflow:hidden}
 #invitation-cover{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden;isolation:isolate;--ink:#746042}
 #invitation-cover .mat{position:absolute;inset:0;background:radial-gradient(ellipse at 25% 5%,#f9f6ec,transparent 72%),linear-gradient(125deg,#ede9de,#d8d6c9)}
-#invitation-cover .mat:after,.paper:after{content:"";position:absolute;inset:0;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none}
+#invitation-cover .mat:after,.paper:after{content:"";position:absolute;inset:0;opacity:.15;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none}
 #unseal{width:100%;height:100%;position:relative;display:block;padding:0;margin:0;perspective:max(1300px,145vw);container-type:size;color:var(--ink);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #unseal .open-card:focus-visible{outline:2px solid var(--ink);outline-offset:-6px}
 #unseal .shade{position:absolute;inset:0;box-shadow:0 20px 45px #45331e38,0 3px 7px #544b3930}
 .paper{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(108deg,#fffcf5,#f7f2e8);overflow:hidden;transform-origin:left;backface-visibility:hidden}
-.paper.right{right:0;transform-origin:right;background:linear-gradient(104deg,#f9f4eb,#fffdf6 70%,#f9f4e9);box-shadow:inset 2px 0 3px -2px #4e372b6b}
-.paper.left{left:0}
+.paper.right{right:0;transform-origin:right;background:linear-gradient(104deg,#f9f4eb,#fffdf6 70%,#f9f4e9);box-shadow:inset 1px 0 #8f785527, inset 10px 0 18px -12px #85623926}
+.paper.left{left:0;box-shadow:inset -1px 0 #fffdf7,inset -10px 0 18px -12px #8562391c}
 .print{position:absolute;top:0;left:0;width:200%;height:100%;text-align:center;line-height:1.2}
 .right .print{left:-100%}
 .print:before,.print:after{position:absolute;content:"";inset:max(12px,2.9cqmin);border:1px solid #b99e6b99}
@@ -18,7 +18,7 @@ html:has(#invitation-cover){overflow:hidden}
 .print em{top:27%;font:italic min(12.6cqw,8.7cqh)/1.35 "Snell Roundhand","Apple Chancery","Times New Roman",serif}
 .print .names{top:73%;font-size:min(6cqw,4.3cqh);letter-spacing:.13em;color:#4c483b}
 .print .date{top:81%;font:min(3.8cqw,2.5cqh) Georgia,serif;letter-spacing:.18em}
-#silk{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 1px #5b1f1940) drop-shadow(1px 4px 3px #78211820)}
+#silk{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 #unseal .hint{position:absolute;bottom:max(6.8%,env(safe-area-inset-bottom));left:0;width:100%;font-size:clamp(11px,2.6cqh,15px);letter-spacing:.08em;color:#645b48;animation:invitePulse 2.6s ease-in-out infinite}
 @keyframes invitePulse{50%{opacity:.64}}
 @media(prefers-reduced-motion:reduce){#unseal .hint{animation:none}}
