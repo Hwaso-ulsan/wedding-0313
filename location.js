@@ -14,10 +14,44 @@ copy.onclick = async () => {
   }
 };
 const box=document.querySelector('#map');
-new IntersectionObserver(([entry],observer)=>{
-  if(!entry.isIntersecting || !window.L) return;
+const point=[35.56156056,129.35537131];
+const kakaoJavaScriptKey='bec970b1233e48f314890f0bf9372af5';
+function loadKakaoMap(){
+  return new Promise((resolve,reject)=>{
+    const sdk=document.createElement('script');
+    const timer=setTimeout(reject,9000);
+    sdk.src='https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey='+encodeURIComponent(kakaoJavaScriptKey);
+    sdk.onerror=()=>{clearTimeout(timer);reject()};
+    sdk.onload=()=>{
+      if(!window.kakao?.maps?.load)return reject();
+      kakao.maps.load(()=>{clearTimeout(timer);resolve(kakao.maps)});
+    };
+    document.head.append(sdk);
+  });
+}
+function showKakaoMap(maps){
+  const center=new maps.LatLng(...point);
+  const map=new maps.Map(box,{center,level:3,scrollwheel:false,draggable:!matchMedia("(pointer: coarse)").matches});
+  map.addControl(new maps.ZoomControl(),maps.ControlPosition.RIGHT);
+  new maps.Marker({map,position:center,title:'W시티컨벤션 별관 7층 하우스가든홀'});
+  const label=document.createElement('div');
+  label.textContent='하우스가든홀 · 별관 7층';
+  label.style.cssText='background:white;color:#394125;padding:6px 10px;border:1px solid #85896c;border-radius:5px;font:600 13px/1.5 sans-serif;transform:translateY(-46px)';
+  new maps.CustomOverlay({map,position:center,content:label,yAnchor:1});
+  new ResizeObserver(()=>{map.relayout();map.setCenter(center)}).observe(box);
+}
+new IntersectionObserver(async ([entry],observer)=>{
+  if(!entry.isIntersecting)return;
   observer.disconnect();
-  const point=[35.56156056,129.35537131];
+  if(location.hostname==='hwaso-ulsan.github.io'){
+    try{
+      showKakaoMap(await loadKakaoMap());
+      return;
+    }catch{
+      box.replaceChildren();
+    }
+  }
+  if(!window.L){box.hidden=true;return}
   const map=L.map(box,{scrollWheelZoom:false,dragging:!L.Browser.mobile}).setView(point,16);
   const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
     maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
