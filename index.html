@@ -2,12 +2,13 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#fcfaf5">
 <title>성명준과 이경주의 결혼식 · 2027.03.13</title>
 <style>
 *{box-sizing:border-box}
+html{touch-action:pan-x pan-y}
 body{margin:0;background:#edece6;color:var(--text-ink);text-align:center;font:16px/1.9 "AppleMyungjo","Nanum Myeongjo","Batang",serif;word-break:keep-all}
 main{max-width:480px;margin:auto;background:#fcfaf5;box-shadow:0 0 55px #463a2310}
 header{padding:36px 0 25px}
@@ -70,6 +71,12 @@ body{font-family:"Kyobo Handwriting 2019","AppleMyungjo","Nanum Myeongjo","Batan
 small,i,figcaption,footer div,table,th,.heart{font-family:"Kyobo Handwriting 2019",Georgia,serif}
 figure button,#copy,details p,dl,.leaflet-tooltip,#map .venue-label{font-family:"Kyobo Handwriting 2019",system-ui,sans-serif}
 </style>
+<script>
+// Safari can allow pinch zoom despite the viewport settings.
+document.addEventListener('gesturestart',event=>{
+  if(navigator.maxTouchPoints && !event.target.closest?.('#map')) event.preventDefault();
+},{passive:false});
+</script>
 </head>
 <body>
 <audio id="bgm" loop autoplay preload="auto" src="music.mp3?v=trim1"></audio>
