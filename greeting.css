@@ -24,9 +24,11 @@
   .greeting .groom{--delay:.12s}
   .greeting .bride{--delay:.26s}
   .greeting.playing svg{animation:step-out .94s cubic-bezier(.22,.72,.25,1) var(--delay) both}
-  .greeting.playing .torso{animation:bend-waist 2.45s 1.24s ease-in-out both}
-  .greeting.playing .bow-head{animation:lower-head 2.45s 1.24s ease-in-out both}
-  .greeting.playing .closed-eyes{animation:close-eyes 2.45s 1.24s ease-in-out both}
+  /* One bow takes 2.45s, then rest upright until the next 5s cycle. */
+  .greeting.playing{--bow-cycle:5s 1.24s ease-in-out infinite both}
+  .greeting.playing .torso{animation:bend-waist var(--bow-cycle)}
+  .greeting.playing .bow-head{animation:lower-head var(--bow-cycle)}
+  .greeting.playing .closed-eyes{animation:close-eyes var(--bow-cycle)}
 }
 .greeting .closed-eyes{opacity:0}
 @keyframes step-out{
@@ -36,14 +38,14 @@
   100%{transform:none}
 }
 @keyframes bend-waist{
-  0%,98%,100%{transform:scaleY(1)}
-  36%,62%{transform:scaleY(.56)}
+  0%,48%,100%{transform:scaleY(1)}
+  17.64%,30.38%{transform:scaleY(.56)}
 }
 @keyframes lower-head{
-  0%,100%{transform:none}
-  37%,61%{transform:translateY(80px) scale(1.055,.9)}
+  0%,49%,100%{transform:none}
+  18.13%,29.89%{transform:translateY(80px) scale(1.055,.9)}
 }
 @keyframes close-eyes{
-  0%,9%,90%,100%{opacity:0}
-  15%,83%{opacity:1}
+  0%,4.41%,44.1%,100%{opacity:0}
+  7.35%,40.67%{opacity:1}
 }
