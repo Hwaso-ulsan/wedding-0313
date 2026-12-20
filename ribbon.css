@@ -19,15 +19,15 @@ html:has(#invitation-cover){overflow:hidden}
 .print .message{display:block;margin-top:.4em;font-size:.85em;-webkit-text-stroke:.016em currentColor}
 
 #silk{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-#unseal .hint{position:absolute;bottom:max(6.8%,env(safe-area-inset-bottom));left:0;width:100%;font-size:clamp(11px,2.6cqh,15px);letter-spacing:.08em;color:var(--muted-ink);animation:invitePulse 2.6s ease-in-out infinite}
+#unseal .hint{position:absolute;bottom:max(10.5%,calc(env(safe-area-inset-bottom) + 16px));left:0;width:100%;font-size:clamp(13px,min(3.8cqw,3.8cqh),18px);letter-spacing:.08em;color:var(--muted-ink);animation:invitePulse 2.6s ease-in-out infinite}
 @keyframes invitePulse{50%{opacity:.86}}
 @media(prefers-reduced-motion:reduce){#unseal .hint{animation:none}}
 
-#invitation-cover{grid-template:100% / 100%} .paper{will-change:transform} #silk{overflow:hidden} @media(max-height:480px){#unseal .hint{bottom:5%}}
+#invitation-cover{grid-template:100% / 100%} .paper{will-change:transform} #silk{overflow:hidden}
 #unseal{user-select:none;-webkit-user-select:none}
 #unseal .open-card{position:absolute;inset:0;padding:0;width:100%;height:100%;color:inherit;touch-action:manipulation}
-#unseal .hint{bottom:10.5%;font-size:clamp(12px,3.65vw,16px)}
+
 
 #unseal .open-card{transition:opacity .2s}
 #invitation-cover.opening .open-card{opacity:0;pointer-events:none}
-@media(max-height:560px){#unseal .hint{bottom:9%;font-size:11px}}
+@media(max-height:560px){#unseal .hint{bottom:max(9%,env(safe-area-inset-bottom));font-size:13px}}
