@@ -1,0 +1,49 @@
+/* The centre seam clips each character independently as they step out. */
+.hero .details::before{content:none}
+.hero .intro{padding-bottom:16px}
+.greeting{
+  --size:clamp(78px,22vw,98px);
+  display:flex;position:relative;align-items:center;justify-content:center;
+  margin:10px auto 0;width:calc(2.6 * var(--size));height:var(--size);
+  mix-blend-mode:multiply;isolation:isolate;line-height:0;
+}
+.greeting::after{
+  content:"";position:absolute;left:50%;top:10%;bottom:10%;width:1px;
+  background:linear-gradient(transparent,#baa985 13% 87%,transparent);
+}
+.greeting .wing{display:flex;overflow:hidden;width:50%;height:100%}
+.greeting .groom{justify-content:flex-end;--enter:104%;--tilt:5deg}
+.greeting .bride{--enter:-104%;--tilt:-5deg}
+.greeting svg{width:var(--size);height:100%;flex:none;transform-origin:center bottom}
+@media(min-width:800px){
+  .greeting{--size:clamp(84px,9vw,114px);margin-top:20px}
+  .hero .intro{padding-bottom:0}
+}
+@media(prefers-reduced-motion:no-preference){
+  .greeting:not(.playing) svg{visibility:hidden}
+  .greeting .groom{--delay:.12s}
+  .greeting .bride{--delay:.26s}
+  .greeting.playing svg{animation:step-out .94s cubic-bezier(.22,.72,.25,1) var(--delay) both}
+  .greeting.playing .torso{animation:bend-waist 2.45s 1.24s ease-in-out both}
+  .greeting.playing .bow-head{animation:lower-head 2.45s 1.24s ease-in-out both}
+  .greeting.playing .closed-eyes{animation:close-eyes 2.45s 1.24s ease-in-out both}
+}
+.greeting .closed-eyes{opacity:0}
+@keyframes step-out{
+  0%{transform:translateX(var(--enter)) rotate(var(--tilt))}
+  67%{transform:translateY(-3%) rotate(calc(-.55 * var(--tilt)))}
+  86%{transform:translateY(1%)}
+  100%{transform:none}
+}
+@keyframes bend-waist{
+  0%,98%,100%{transform:scaleY(1)}
+  36%,62%{transform:scaleY(.56)}
+}
+@keyframes lower-head{
+  0%,100%{transform:none}
+  37%,61%{transform:translateY(80px) scale(1.055,.9)}
+}
+@keyframes close-eyes{
+  0%,9%,90%,100%{opacity:0}
+  15%,83%{opacity:1}
+}
