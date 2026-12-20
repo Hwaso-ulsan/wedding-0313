@@ -4,7 +4,7 @@ main{max-width:600px}
 button{cursor:pointer;background:none;font:inherit;color:inherit;border:none}
 figure button{position:fixed;z-index:6;bottom:max(14px,env(safe-area-inset-bottom));right:12px;width:40px;height:40px;border-radius:50%;background:#424637a8;color:white;border:1px solid #ffffff80;font:14px Arial}
 .venue{margin:8px 0 0;line-height:1.75}
-.venue span{display:block;font-size:14px;color:#736346}
+.venue span{display:block;font-size:14px;color:var(--muted-ink)}
 #location{background:#f3f2ea}
 #location h2{margin-bottom:0}
 address{display:inline;font-style:normal;font-size:15px}
@@ -36,7 +36,7 @@ nav a:last-child{background:#525843;color:white}
 }
 @media(max-width:360px){.intro{padding:28px 0 20px}figcaption{font-size:35px}time{letter-spacing:0}}
 .guide,.routes{max-width:850px;margin:24px auto}
-.sketch{display:block;background:white;padding:10px 6px 8px;color:#62583e;font-size:14px}
+.sketch{display:block;background:white;padding:10px 6px 8px;color:var(--muted-ink);font-size:14px}
 .sketch span{display:inline-block;padding:6px 0;text-decoration:underline;text-underline-offset:4px}
 .parking{padding:24px 4% 8px}
 .parking h3{font-size:19px;font-weight:400;margin:0 0 12px}
@@ -48,7 +48,7 @@ summary::-webkit-details-marker{display:none}
 summary:after{content:"＋";float:right;color:#73795f}
 details[open] summary:after{content:"−"}
 h4{margin:0;color:#525843;font-size:15px}
-details p,dl{font:14px/1.85 system-ui,sans-serif;margin:6px 0 20px;color:#55574c}
+details p,dl{font:14px/1.85 system-ui,sans-serif;margin:6px 0 20px;color:var(--body-ink)}
 dl{display:grid;grid-template-columns:1fr 1.2fr;gap:8px}
 dd{margin:0}
 .tel{display:inline-block;border-bottom:1px solid #a7a28d;font-size:15px}

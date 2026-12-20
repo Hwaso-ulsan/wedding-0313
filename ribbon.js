@@ -4,15 +4,15 @@
   const cover=document.createElement('div');
   cover.id='invitation-cover';
   const print=`<span class="print" aria-hidden="true">
-    <svg class="sprig" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="1.25">
-    <path id="twig" d="M60 53Q27 44 24 16M26 25Q12 23 12 12Q24 14 26 25M31 34Q28 20 38 15Q40 28 31 34M40 43Q23 44 17 32Q32 33 40 43M47 47Q39 38 47 27Q53 35 47 47M24 17Q18 9 25 3Q30 11 24 17"/>
-    <use href="#twig" transform="translate(100 0) scale(-1 1)"/></svg>
-    <span class="label">WEDDING INVITATION</span><em>Our Wedding</em>
-    <span class="names">성명준　이경주</span><span class="date">2027 · 03 · 13</span></span>`;
+    <span class="announcement">
+      <span class="couple">명준<svg viewBox="0 0 32 30" aria-hidden="true"><path d="M16 29C13 26 1 18 1 10C1 1 11 -2 16 6C21 -2 31 1 31 10C31 18 19 26 16 29Z"/></svg>경주</span>
+      <span class="message">결혼합니다 - !</span>
+    </span>
+    <span class="date">2027 · 03 · 13</span></span>`;
   cover.innerHTML=`<div class="mat"></div><div id="unseal">
-    <span class="paper left">${print}</span><span class="paper right">${print.replaceAll('twig','twig2')}</span>
+    <span class="paper left">${print}</span><span class="paper right">${print}</span>
     <canvas id="silk" aria-hidden="true"></canvas>
-    <button class="open-card" aria-label="리본을 풀고 청첩장 열기"><span class="hint">카드를 눌러 열어보세요</span></button>
+    <button class="open-card" aria-label="명준과 경주 결혼합니다. 리본을 풀고 청첩장 열기"><span class="hint">카드를 눌러 열어보세요</span></button>
     <button class="skip">바로 열기</button></div>`;
   const find=s=>cover.querySelector(s), silk=find('#silk'), panel=find('#unseal');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');

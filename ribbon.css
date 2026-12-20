@@ -1,5 +1,5 @@
 html:has(#invitation-cover){overflow:hidden}
-#invitation-cover{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden;isolation:isolate;--ink:#746042}
+#invitation-cover{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden;isolation:isolate;--ink:var(--text-ink)}
 #invitation-cover .mat{position:absolute;inset:0;background:radial-gradient(ellipse at 25% 5%,#f9f6ec,transparent 72%),linear-gradient(125deg,#ede9de,#d8d6c9)}
 #invitation-cover .mat:after,.paper:after{content:"";position:absolute;inset:0;opacity:.15;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none}
 #unseal{width:100%;height:100%;position:relative;display:block;padding:0;margin:0;perspective:max(1300px,145vw);container-type:size;color:var(--ink);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -12,22 +12,22 @@ html:has(#invitation-cover){overflow:hidden}
 .right .print{left:-100%}
 .print:before,.print:after{position:absolute;content:"";inset:max(12px,2.9cqmin);border:1px solid #b99e6b99}
 .print:after{inset:max(16px,3.6cqmin);border-color:#d7c5a580}
-.print em,.print .label,.print .date,.print .names,.print .sprig{position:absolute;left:0;width:100%}
-.print .sprig{top:10%;height:9%;color:#a18c5e}
-.print .label{top:22%;font:min(3.1cqw,2.1cqh) Georgia,serif;letter-spacing:.26em}
-.print em{top:27%;font:italic min(12.6cqw,8.7cqh)/1.35 "Snell Roundhand","Apple Chancery","Times New Roman",serif}
-.print .names{top:73%;font-size:min(6cqw,4.3cqh);letter-spacing:.13em;color:#4c483b}
-.print .date{top:81%;font:min(3.8cqw,2.5cqh) Georgia,serif;letter-spacing:.18em}
+.print .announcement,.print .date{position:absolute;left:0;width:100%;white-space:nowrap}
+.print .announcement{top:26%;transform:translateY(-50%);font-size:min(10cqw,6.5cqh,54px);letter-spacing:.04em;color:var(--ink)}
+.print .couple{display:flex;justify-content:center;align-items:center;gap:.36em}
+.print .couple svg{width:.56em;height:.54em;fill:var(--rose)}
+.print .message{display:block;margin-top:.4em;font-size:.78em}
+.print .date{top:77%;color:var(--muted-ink);font:min(3.8cqw,2.5cqh) Georgia,serif;letter-spacing:.18em}
 #silk{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-#unseal .hint{position:absolute;bottom:max(6.8%,env(safe-area-inset-bottom));left:0;width:100%;font-size:clamp(11px,2.6cqh,15px);letter-spacing:.08em;color:#645b48;animation:invitePulse 2.6s ease-in-out infinite}
-@keyframes invitePulse{50%{opacity:.64}}
+#unseal .hint{position:absolute;bottom:max(6.8%,env(safe-area-inset-bottom));left:0;width:100%;font-size:clamp(11px,2.6cqh,15px);letter-spacing:.08em;color:var(--muted-ink);animation:invitePulse 2.6s ease-in-out infinite}
+@keyframes invitePulse{50%{opacity:.86}}
 @media(prefers-reduced-motion:reduce){#unseal .hint{animation:none}}
 
 #invitation-cover{grid-template:100% / 100%} .paper{will-change:transform} #silk{overflow:hidden} @media(max-height:480px){#unseal .hint{bottom:5%}.print .date{top:80%}}
 #unseal{user-select:none;-webkit-user-select:none}
 #unseal .open-card{position:absolute;inset:0;padding:0;width:100%;height:100%;color:inherit;touch-action:manipulation}
 #unseal .hint{bottom:10.5%;font-size:clamp(12px,3.65vw,16px)}
-#unseal .skip{position:absolute;bottom:max(4.4%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font:13px/1.2 system-ui,sans-serif;color:#766850;padding:12px 18px;text-decoration:underline;text-underline-offset:4px}
+#unseal .skip{position:absolute;bottom:max(4.4%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font:13px/1.2 system-ui,sans-serif;color:var(--muted-ink);padding:12px 18px;text-decoration:underline;text-underline-offset:4px}
 #unseal .open-card,#unseal .skip{transition:opacity .2s}
 #invitation-cover.opening .open-card,#invitation-cover.opening .skip{opacity:0;pointer-events:none}
-@media(max-height:560px){#unseal .skip{bottom:2%;font-size:11px;padding:7px 12px}#unseal .hint{bottom:9%;font-size:11px}.print .date{top:78%}.print .names{top:71%}}
+@media(max-height:560px){#unseal .skip{bottom:2%;font-size:11px;padding:7px 12px}#unseal .hint{bottom:9%;font-size:11px}.print .date{top:78%}}
