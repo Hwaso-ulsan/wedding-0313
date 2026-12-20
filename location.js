@@ -35,8 +35,9 @@ function showKakaoMap(maps){
   map.addControl(new maps.ZoomControl(),maps.ControlPosition.RIGHT);
   new maps.Marker({map,position:center,title:'W시티컨벤션 별관 7층 하우스가든홀'});
   const label=document.createElement('div');
+  label.className='venue-label';
   label.textContent='하우스가든홀 · 별관 7층';
-  label.style.cssText='background:white;color:#394125;padding:6px 10px;border:1px solid #85896c;border-radius:5px;font:600 13px/1.5 sans-serif;transform:translateY(-46px)';
+  label.style.cssText='background:white;color:#394125;padding:6px 10px;border:1px solid #85896c;border-radius:5px;font-size:13px;line-height:1.5;font-weight:600;transform:translateY(-46px)';
   new maps.CustomOverlay({map,position:center,content:label,yAnchor:1});
   new ResizeObserver(()=>{map.relayout();map.setCenter(center)}).observe(box);
 }

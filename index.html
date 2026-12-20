@@ -52,10 +52,24 @@ footer div{font:italic 23px Georgia,serif;margin-bottom:10px}
 <link rel="stylesheet" href="leaflet.css">
 <link rel="stylesheet" href="responsive.css?v=313b">
 <script defer src="leaflet.js"></script>
-<script defer src="location.js?v=kakao1"></script>
+<script defer src="location.js?v=wooju1"></script>
 <script defer src="three.min.js"></script>
 <script defer src="petals.js?v=flat-daisy2"></script>
 <script defer src="ribbon.js"></script><link rel="stylesheet" href="ribbon.css?v=daisy1">
+<link rel="preload" href="HakgyoansimWoojuR.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+/* 학교안심 우주 R · Copyright © KERIS. All rights reserved. */
+@font-face{
+  font-family:"Wooju";
+  src:url("HakgyoansimWoojuR.ttf") format("truetype");
+  font-weight:400;
+  font-display:swap;
+  unicode-range:U+1100-11FF,U+3130-318F,U+A960-A97F,U+AC00-D7AF,U+D7B0-D7FF,U+FFA0-FFDC;
+}
+body{font-family:"Wooju","AppleMyungjo","Nanum Myeongjo","Batang",serif}
+th{font-family:"Wooju",Georgia,serif}
+#unseal .skip,#copy,details p,dl,.leaflet-tooltip,#map .venue-label{font-family:"Wooju",system-ui,sans-serif}
+</style>
 </head>
 <body>
 <audio id="bgm" loop autoplay preload="auto" src="music.mp3?v=trim1"></audio>
