@@ -16,7 +16,7 @@ html:has(#invitation-cover){overflow:hidden}
 .print .announcement{top:26%;transform:translateY(-50%);font-size:min(10cqw,6.5cqh,54px);letter-spacing:.04em;color:var(--ink)}
 .print .couple{display:flex;justify-content:center;align-items:center;gap:.36em}
 .print .couple svg{width:.56em;height:.54em;fill:var(--rose)}
-.print .message{display:block;margin-top:.4em;font-size:.78em}
+.print .message{display:block;margin-top:.4em;font-size:.85em;-webkit-text-stroke:.016em currentColor}
 
 #silk{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 #unseal .hint{position:absolute;bottom:max(6.8%,env(safe-area-inset-bottom));left:0;width:100%;font-size:clamp(11px,2.6cqh,15px);letter-spacing:.08em;color:var(--muted-ink);animation:invitePulse 2.6s ease-in-out infinite}
