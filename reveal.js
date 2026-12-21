@@ -4,9 +4,9 @@
   const compact = matchMedia('(max-width: 759px), (max-height: 500px)');
   const active = new Map();
   const targets = document.querySelectorAll([
-    '#letter > *', '.pair section + section > *',
+    '#letter > :not(#jewel)', '.pair section + section > :not(table)',
     '#location > small', '#location > h2', '#location > p', '#location > address',
-    '#copy', '.sketch', '.parking > *', '#map', '#location nav', '.routes details', 'footer'
+    '#copy', '.parking > *', '#map', '#location nav', '.routes details', 'footer'
   ].join(','));
   function play(node, frames, options) {
     const animation = node.animate(frames, options);

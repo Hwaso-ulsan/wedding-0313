@@ -1,0 +1,16 @@
+main{position:relative}
+.pair{display:block}
+#letter{padding:clamp(21px,4svh,36px) 7% 68px}
+#letter .family{margin-top:28px}
+#letter p:first-of-type{margin-top:2px}
+.pair section+section{padding-top:68px}
+#jewel{width:clamp(178px,53vw,246px);aspect-ratio:1.65;position:relative;margin:0 auto 6px}
+#jewel canvas,#jewel svg{display:block;width:100%;height:100%}
+#thread{position:absolute;left:0;top:0;pointer-events:none;width:100%;z-index:3;overflow:hidden}
+#thread path{stroke:#bd2638;fill:none;stroke-width:1.6;stroke-linecap:round}
+.heart{color:var(--rose)}
+.heart svg{display:none}
+@media(min-width:760px){
+ .pair section+section{padding-bottom:64px}
+ #letter p{margin:11px 0}
+}

@@ -69,9 +69,7 @@ nav a:last-child{background:#525843;color:white}
  .routes p,.routes dl,.routes h4{font-size:16px}
 }
 .guide,.routes{max-width:850px;margin:clamp(18px,3vw,32px) auto}
-.sketch{display:block;background:white;padding:10px 6px 8px;color:var(--muted-ink);font-size:14px}
-.sketch span{display:inline-block;padding:6px 0;text-decoration:underline;text-underline-offset:4px}
-.parking{padding:24px 4% 8px}
+.parking{padding:8px 4%}
 .parking h3{font-size:19px;font-weight:400;margin:0 0 12px}
 .parking p{margin:10px auto;max-width:32em}
 .routes{text-align:left;max-width:650px;border-top:1px solid #d2cebf}
@@ -85,6 +83,4 @@ details p,dl{font:14px/1.85 system-ui,sans-serif;margin:6px 0 20px;color:var(--b
 dl{display:grid;grid-template-columns:1fr 1.2fr;gap:8px}
 dd{margin:0}
 .tel{display:inline-block;border-bottom:1px solid #a7a28d;font-size:15px}
-@media(min-width:880px){.guide{display:grid;grid-template-columns:55% 45%;align-items:center}.parking{padding:10px 0 10px 6%}}
-@media(max-width:879px){.sketch{max-width:560px;margin:auto}}
 @media(max-width:340px){#copy{display:block;margin:auto}.parking{padding-inline:0}dl{grid-template-columns:1fr}dt{font-weight:bold}}
