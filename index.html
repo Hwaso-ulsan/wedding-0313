@@ -48,11 +48,12 @@ footer div{font:italic 23px Georgia,serif;margin-bottom:10px}
 </style>
 <link rel="stylesheet" href="leaflet.css">
 <link rel="stylesheet" href="responsive.css?v=thread1">
+<script defer src="ribbon.js?v=soft1"></script>
 <script defer src="leaflet.js"></script>
 <script defer src="location.js?v=kyobo1"></script>
 <script defer src="three.min.js"></script>
 <script defer src="petals.js?v=flat-daisy2"></script>
-<script defer src="ribbon.js?v=coverfirst1"></script><link rel="stylesheet" href="ribbon.css?v=layout1">
+<link rel="stylesheet" href="ribbon.css?v=layout1">
 <link rel="stylesheet" href="greeting.css?v=bow5"><script defer src="greeting.js"></script>
 <script defer src="reveal.js?v=thread1"></script>
 <link rel="preload" href="Kyobo%20Handwriting%202019.ttf" as="font" type="font/ttf" crossorigin>
@@ -97,11 +98,14 @@ document.addEventListener('gesturestart',event=>{
       <span class="message">결혼합니다 - !</span>
     </span>
   </span></span>
-    <svg class="initial-bow" aria-hidden="true" viewBox="-171 -100 342 200" fill="none" stroke="#bd1929" stroke-linecap="round" stroke-width="5">
-      <path d="M-2000 1.5H2000"/>
-      <path id="bow-half" d="M0 -1C14 -14 38 -43 59 -43C79 -43 85 -23 69 -15C53 -7 21 -9 0 0M3 2C17 10 25 27 30 44S42 78 62 87"/>
-      <use href="#bow-half" transform="scale(-1 1)"/>
-      <ellipse rx="7" ry="5" fill="#ab1424" stroke-width="3"/>
+    <svg class="initial-bow" aria-hidden="true" viewBox="-171 -100 342 200" fill="none" stroke="#bd303c" stroke-linecap="round" stroke-width="3.8">
+      <path d="M-2000 1H2000" stroke-width="3.45"/>
+      <g transform="translate(0 1)">
+        <path id="bow-half" transform="rotate(2)" d="M0 0C17 -10 42 -48 68 -38C93 -28 80 -10 58 -7C35 -4 15 -7 0 0"/>
+        <use href="#bow-half" transform="scale(-1 1) rotate(-3.49)"/>
+        <path d="M0 0C25 9 20 65 64 75M0 0C-25 9 -20 65 -58 79"/>
+        <path d="M-7 1C-8 -7 3 -6 5 -1C8 6 -3 6 -5 2L0 -4M-1 3L3 -3" stroke-width="4.5"/>
+      </g>
     </svg>
     <canvas id="silk" aria-hidden="true"></canvas>
     <button class="open-card" aria-label="명준과 경주 결혼합니다. 리본을 풀고 청첩장 열기"><span class="hint">카드를 눌러 열어보세요</span></button>
@@ -109,7 +113,7 @@ document.addEventListener('gesturestart',event=>{
 <script>
 (() => {
   const cover=document.getElementById('invitation-cover');
-  // Even before Three.js is ready, tapping the printed ribbon opens the card.
+  // Even before the canvas is ready, tapping the printed ribbon opens the card.
   cover.querySelector('.open-card').onclick=()=>{
     cover.remove();
     document.dispatchEvent(new Event('invitation:opened'));
