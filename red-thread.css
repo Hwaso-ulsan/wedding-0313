@@ -4,7 +4,7 @@ main{position:relative}
 #letter .family{margin-top:28px}
 #letter p:first-of-type{margin-top:2px}
 .pair section+section{padding-top:68px}
-#jewel{width:clamp(178px,53vw,246px);aspect-ratio:1.65;position:relative;margin:0 auto 6px;transform:scale(1.15);transform-origin:center}
+#jewel{width:clamp(178px,53vw,246px);aspect-ratio:1.65;position:relative;margin:0 auto 6px;transform:scale(1.25);transform-origin:center}
 #jewel canvas,#jewel svg{display:block;width:100%;height:100%}
 #thread{position:absolute;left:0;top:0;pointer-events:none;width:100%;z-index:3;overflow:hidden}
 #thread path{stroke:#bd2638;fill:none;stroke-width:1.6;stroke-linecap:round}
