@@ -40,17 +40,38 @@ function makeRings(box){
  const ctx=shadow.getContext('2d'),grad=ctx.createRadialGradient(64,64,0,64,64,64);
  grad.addColorStop(0,'rgba(112,66,21,.38)');grad.addColorStop(1,'rgba(122,69,10,0)');ctx.fillStyle=grad;ctx.fillRect(0,0,128,128);
  const shadows=rings.map(()=>{const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(shadow),transparent:true,depthWrite:false}));s.scale.set(2.7,.32,1);scene.add(s);return s});
- const cord=new T.CatmullRomCurve3([[2.58,0,.45],[2.41,-.055,.65],[1.96,-.28,.88],[1.34,-.39,.87],[.89,-.18,.14],[.45,.09,-.82],[0,.18,-1.08],[-.51,.05,-.8],[-1,-.23,.15],[-1.55,-.34,.9],[-2.3,.04,.82],[-2.59,.39,.52],[-2.28,.52,.39],[-2.25,.16,.5],[-2.65,-.32,.62],[-3,-.48,.6]].map(a=>new T.Vector3(...a)));
- const silk=new T.Mesh(new T.TubeGeometry(cord,300,.026,12,false),new T.ShaderMaterial({vertexShader,fragmentShader:`varying vec3 n,p;void main(){float l=dot(normalize(n),normalize(vec3(-.2,.7,.75)));gl_FragColor=vec4(mix(vec3(.56,.035,.08),vec3(.99,.23,.24),.5+.5*l),1.);}`}));
+ // Keep the thread in front of the outer rims and behind both inner rims.
+ const cord=new T.CatmullRomCurve3([
+   [2.58,0,1.38],[2.12,-.115,1.38],[1.57,-.205,1.32],
+   [1.18,-.19,.85],[.95,-.12,0],[.68,-.015,-1.12],[.30,.10,-1.4],
+   [-.25,.12,-1.4],[-.7,.025,-1.15],[-.99,-.075,0],[-1.26,-.16,.86],
+   [-1.68,-.19,1.35],[-2.36,-.23,1.38],[-3,-.38,1.38]
+ ].map(a=>new T.Vector3(...a)));
+ const silk=new T.Mesh(new T.TubeGeometry(cord,320,4.8/box.getBoundingClientRect().width,12,false),
+   new T.ShaderMaterial({vertexShader,fragmentShader:`
+     varying vec3 n,p;
+     void main(){
+       float l=dot(normalize(n),normalize(vec3(-.2,.7,.75)));
+       float shade=(l-.55)*.09*max(0.,1.-smoothstep(1.6,2.5,abs(p.x)));
+       gl_FragColor=vec4(vec3(.741,.149,.22)+shade,1.);
+     }`}));
  scene.add(silk);
  const shine=document.createElement('canvas');shine.width=shine.height=128;const pen=shine.getContext('2d');pen.translate(64,64);
  pen.fillStyle='white';pen.shadowColor='#fff7cc';pen.shadowBlur=9;pen.beginPath();for(let i=0;i<8;i++){let a=i*Math.PI/4,r=i%2?6:60;pen.lineTo(Math.cos(a)*r,Math.sin(a)*r)}pen.closePath();pen.fill();
  const star=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(shine),transparent:true,depthTest:false}));star.renderOrder=10;scene.add(star);
  const clamp=x=>Math.min(1,Math.max(0,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x));
- function resize(){renderer.setSize(box.clientWidth,box.clientHeight,false)}
+ function resize(){
+   const {width,height}=box.getBoundingClientRect();
+   renderer.setSize(Math.round(width),Math.round(height),false);
+   const radius=4.8/width;
+   if(Math.abs(silk.geometry.parameters.radius-radius)>.00001){
+     silk.geometry.dispose();
+     silk.geometry=new T.TubeGeometry(cord,320,radius,12,false);
+   }
+ }
  resize();new ResizeObserver(resize).observe(box);
- return (f,t)=>{
-   const progress=smooth(f/.82);
+ return (f,t,feed)=>{
+   const progress=smooth(f/.6);
    rings.forEach((g,i)=>{
      let side=i?1:-1;
      g.position.set(side*(.63+1.25*(1-progress)),(i?-.05:.06)+.06*Math.sin(t+i),0);
@@ -60,7 +81,7 @@ function makeRings(box){
      shadows[i].position.set(g.position.x,-1.02,-2);
    });
    gold.uniforms.time.value=t;
-   silk.geometry.setDrawRange(0,Math.floor(300*smooth((f-.2)/.8))*72);
+   silk.geometry.setDrawRange(0,Math.round(320*feed)*72);
    rings[1].updateMatrixWorld();star.position.copy(rings[1].localToWorld(new T.Vector3(.74,.77,.09)));
    star.scale.setScalar(.42*smooth((f-.76)/.24)*Math.pow(.5+.5*Math.cos(t*2.5),5));
    renderer.render(scene,camera);
@@ -81,20 +102,20 @@ function measure(){
   date=b.top-base.top+b.height/2;
   const a=Math.min(w*.032,32),r=w-a,m=Math.max(a,cx-260),q=w-m;
 
-  from=Math.max(160,ring-Math.min(610,innerHeight*.68));
-  const exit=ring+unit*.48;
+  from=Math.min(innerHeight*.47,ring-185);
+  const exit=ring+unit*.38;
   const endX=cx+unit*2.58;
   const size=Math.min(1,b.width/39);
   thread.style.height=(date+40)+'px';
   const seg=[
-   `M${w} ${from} C${r-20} ${from+62} ${r+16} ${ring-160} ${q} ${ring-80} S${endX+34} ${ring-9} ${endX} ${ring}`,
-   `M${cx-3*unit} ${exit} C${cx-3*unit-46} ${exit+13} ${m} ${exit-14} ${m} ${exit+80} S${m+10} ${across-120} ${m} ${across-91}`,
+   `M${w} ${from} C${r-15} ${from+36} ${r+8} ${ring-178} ${q} ${ring-94} C${q-6} ${ring-24} ${endX+38} ${ring-10} ${endX} ${ring}`,
+   `M${cx-3*unit} ${exit} C${cx-3*unit-26} ${exit+6} ${m} ${exit+14} ${m} ${exit+80} S${m+10} ${across-120} ${m} ${across-91}`,
    `M${m} ${across-91} C${m-12} ${across+44} ${cx-95} ${across-23} ${cx-20} ${across} c55 17 45 -31 16 -17 c-30 18 20 40 60 24 Q${q} ${across-37} ${q} ${across+70}`,
    `M${q} ${across+70} C${q} ${across+140} ${q+10} ${date-30} ${x+17*size} ${date-11*size}`,
    `M${x+17*size} ${date-11*size} c${-3*size} ${-10*size} ${-12*size} ${-10*size} ${-17*size} ${-2*size} c${-13*size} ${-17*size} ${-35*size} ${4*size} 0 ${32*size} Q${x+23*size} ${date+1*size} ${x+17*size} ${date-11*size}`
   ];
   paths.forEach((p,i)=>{p.setAttribute('d',seg[i]);lengths[i]=p.getTotalLength();p.style.strokeDasharray=lengths[i]+' '+lengths[i]});
-  limits=[[from,ring-86],[ring+74,across-91],[across-91,across+70],[across+70,date-60],[date-60,date+35]];
+  limits=[[from,ring-65],[ring+74,across-91],[across-91,across+70],[across+70,date-60],[date-60,date+35]];
   refresh();
 }
 function refresh(){
@@ -109,18 +130,34 @@ function paint(now){
    p.style.opacity=progress>0?1:0;
    p.style.strokeDashoffset=lengths[i]*(1-progress);
  });
- const f=fraction(ring-121,ring+74);
+ const f=fraction(ring-155,ring+74);
  const b=box.getBoundingClientRect();
  if(draw&&b.top<innerHeight&&b.bottom>0){
-   draw(f,motion.matches?0:now*.00082);
+   draw(f,motion.matches?0:now*.00082,fraction(ring-65,ring+74));
    if(!motion.matches)refresh();
  }
 }
+// Give the opening canvas the exact visible section of the page path.
+document.addEventListener('invitation:untying',event=>{
+  measure();
+  const base=main.getBoundingClientRect();
+  const visible=clamp((innerHeight*.79-base.top-from)/(limits[0][1]-from));
+  const points=Array.from({length:121},(_,i)=>{
+    const p=paths[0].getPointAtLength(i/120*lengths[0]*visible);
+    return [base.left+p.x,base.top+p.y];
+  });
+  event.detail.points=points;
+},{once:true});
 function begin(){
  try{draw=makeRings(box)}catch(err){
-  box.innerHTML='<svg viewBox="-180 -109 360 218" fill="none"><g stroke="#c7974d" stroke-width="11"><ellipse cx="-39" cy="0" rx="62" ry="43" transform="rotate(24 -39 0)"/><ellipse cx="39" cy="0" rx="62" ry="43" transform="rotate(-24 39 0)"/></g><path d="M155 0 Q104 34 55 0 T-62 0 T-180 29" stroke="#bd2638" stroke-width="3"/></svg>';
+  box.innerHTML='<svg viewBox="-180 -109 360 218" fill="none"><g stroke="#c7974d" stroke-width="11"><ellipse cx="-39" cy="0" rx="62" ry="43" transform="rotate(24 -39 0)"/><ellipse cx="39" cy="0" rx="62" ry="43" transform="rotate(-24 39 0)"/></g><path d="M155 0 C72 33 35 -22 -57 6 S-132 12 -180 23" stroke="#bd2638" stroke-width="3"/></svg>';
  }
- measure();new ResizeObserver(measure).observe(main);document.fonts.ready.then(measure);
+ // Paint before the browser presents the first frame without the cover.
+ measure();
+ cancelAnimationFrame(raf);
+ paint(performance.now());
+ new ResizeObserver(measure).observe(main);
+ document.fonts.ready.then(measure);
  addEventListener('scroll',refresh,{passive:true});addEventListener('resize',measure);
  motion.addEventListener?.('change',refresh);
 }
