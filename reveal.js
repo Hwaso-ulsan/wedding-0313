@@ -4,7 +4,6 @@
   const compact = matchMedia('(max-width: 759px), (max-height: 500px)');
   const active = new Map();
   const targets = document.querySelectorAll([
-    '.hero .intro > small', '.hero h1', '.hero figure', '.hero .details',
     '#letter > *', '.pair section + section > *',
     '#location > small', '#location > h2', '#location > p', '#location > address',
     '#copy', '.sketch', '.parking > *', '#map', '#location nav', '.routes details', 'footer'
@@ -34,7 +33,7 @@
         const offset = (compact.matches ? 14 : 24) * (boundingClientRect.top < 0 ? -1 : 1);
         const fadeOnly = target.matches('#map, address, #copy, footer');
         play(target, [
-          {opacity: target.closest('.hero') ? .8 : 0, transform: fadeOnly ? 'none' : 'translateY(' + offset + 'px)'},
+          {opacity: 0, transform: fadeOnly ? 'none' : 'translateY(' + offset + 'px)'},
           {opacity: 1, transform: 'none'}
         ], {duration: compact.matches ? 580 : 720, delay, easing: 'cubic-bezier(.2,.7,.25,1)', fill:'backwards'});
         if (heart) play(heart, [
