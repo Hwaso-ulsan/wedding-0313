@@ -56,7 +56,7 @@ footer div{font:italic 23px Georgia,serif;margin-bottom:10px}
 <script defer src="location.js?v=kyobo1"></script>
 <script defer src="three.min.js"></script>
 <script defer src="petals.js?v=flat-daisy2"></script>
-<script defer src="ribbon.js?v=heart3"></script><link rel="stylesheet" href="ribbon.css?v=layout1">
+<script defer src="ribbon.js?v=coverfirst1"></script><link rel="stylesheet" href="ribbon.css?v=layout1">
 <link rel="stylesheet" href="greeting.css?v=bow5"><script defer src="greeting.js"></script>
 <script defer src="reveal.js?v=1"></script>
 <link rel="preload" href="Kyobo%20Handwriting%202019.ttf" as="font" type="font/ttf" crossorigin>
@@ -79,8 +79,45 @@ document.addEventListener('gesturestart',event=>{
   if(navigator.maxTouchPoints && !event.target.closest?.('#map')) event.preventDefault();
 },{passive:false});
 </script>
+<style>
+#invitation-cover:not(.opening) ~ main{visibility:hidden;opacity:0}
+#unseal .initial-bow{position:absolute;left:50%;top:49.2%;transform:translate(-50%,-50%);width:min(100cqw,58.763cqh,632.7px);overflow:visible}
+#invitation-cover.rendered .initial-bow{display:none}
+</style>
+<noscript><style>#invitation-cover{display:none}html:has(#invitation-cover){overflow:auto}#invitation-cover:not(.opening) ~ main{visibility:visible;opacity:1}</style></noscript>
 </head>
 <body>
+<div id="invitation-cover"><div class="mat"></div><div id="unseal">
+    <span class="paper left"><span class="print" aria-hidden="true">
+    <span class="announcement">
+      <span class="couple">명준<svg viewBox="0 0 32 30" aria-hidden="true"><path d="M16 29C13 26 1 18 1 10C1 1 11 -2 16 6C21 -2 31 1 31 10C31 18 19 26 16 29Z"/></svg>경주</span>
+      <span class="message">결혼합니다 - !</span>
+    </span>
+  </span></span><span class="paper right"><span class="print" aria-hidden="true">
+    <span class="announcement">
+      <span class="couple">명준<svg viewBox="0 0 32 30" aria-hidden="true"><path d="M16 29C13 26 1 18 1 10C1 1 11 -2 16 6C21 -2 31 1 31 10C31 18 19 26 16 29Z"/></svg>경주</span>
+      <span class="message">결혼합니다 - !</span>
+    </span>
+  </span></span>
+    <svg class="initial-bow" aria-hidden="true" viewBox="-171 -100 342 200" fill="none" stroke="#bd1929" stroke-linecap="round" stroke-width="5">
+      <path d="M-2000 1.5H2000"/>
+      <path id="bow-half" d="M0 -1C14 -14 38 -43 59 -43C79 -43 85 -23 69 -15C53 -7 21 -9 0 0M3 2C17 10 25 27 30 44S42 78 62 87"/>
+      <use href="#bow-half" transform="scale(-1 1)"/>
+      <ellipse rx="7" ry="5" fill="#ab1424" stroke-width="3"/>
+    </svg>
+    <canvas id="silk" aria-hidden="true"></canvas>
+    <button class="open-card" aria-label="명준과 경주 결혼합니다. 리본을 풀고 청첩장 열기"><span class="hint">카드를 눌러 열어보세요</span></button>
+  </div></div>
+<script>
+(() => {
+  const cover=document.getElementById('invitation-cover');
+  // Even before Three.js is ready, tapping the printed ribbon opens the card.
+  cover.querySelector('.open-card').onclick=()=>{
+    cover.remove();
+    document.dispatchEvent(new Event('invitation:opened'));
+  };
+})();
+</script>
 <audio id="bgm" loop autoplay preload="auto" src="music.mp3?v=trim1"></audio>
 <button id="music-toggle" type="button" aria-label="배경음악 재생" aria-pressed="false">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

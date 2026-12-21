@@ -1,19 +1,8 @@
 (()=>{
   const main=document.querySelector('main');
-  if(!main||location.hash)return;
-  const cover=document.createElement('div');
-  cover.id='invitation-cover';
-  const print=`<span class="print" aria-hidden="true">
-    <span class="announcement">
-      <span class="couple">명준<svg viewBox="0 0 32 30" aria-hidden="true"><path d="M16 29C13 26 1 18 1 10C1 1 11 -2 16 6C21 -2 31 1 31 10C31 18 19 26 16 29Z"/></svg>경주</span>
-      <span class="message">결혼합니다 - !</span>
-    </span>
-  </span>`;
-  cover.innerHTML=`<div class="mat"></div><div id="unseal">
-    <span class="paper left">${print}</span><span class="paper right">${print}</span>
-    <canvas id="silk" aria-hidden="true"></canvas>
-    <button class="open-card" aria-label="명준과 경주 결혼합니다. 리본을 풀고 청첩장 열기"><span class="hint">카드를 눌러 열어보세요</span></button>
-  </div>`;
+  const cover=document.getElementById('invitation-cover');
+  if(!main||!cover)return;
+  const fallback=cover.querySelector('.open-card').onclick;
   const find=s=>cover.querySelector(s), silk=find('#silk'), panel=find('#unseal');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const clean=new AbortController(), options={signal:clean.signal};
@@ -181,17 +170,27 @@
     draw(elapsed);
     raf=requestAnimationFrame(tick);
   }
-  find('.open-card').addEventListener('click',()=>{
+  function usePrintedBow(){
+    if(closed)return;
+    if(start!==null)return finish();
+    clean.abort();
+    cover.classList.remove('rendered');
+    silk.hidden=true;
+    main.inert=false;
+    find('.open-card').onclick=fallback;
+  }
+  silk.addEventListener('webglcontextlost',usePrintedBow,options);
+  try{resize()}catch(error){usePrintedBow();return}
+  if(clean.signal.aborted)return;
+  cover.classList.add('rendered');
+  main.inert=true;
+  find('.open-card').onclick=()=>{
     if(start!==null)return;
     if(reduce.matches)return finish();
     start=performance.now();
     cover.classList.add('opening');
     raf=requestAnimationFrame(tick);
-  },options);
+  };
   window.addEventListener('keydown',e=>{if(e.key==='Escape')finish()},options);
   window.addEventListener('resize',resize,options);
-  silk.addEventListener('webglcontextlost',finish,options);
-  document.body.append(cover);
-  main.inert=true;
-  try{resize()}catch(error){finish();console.error(error)}
 })();
